@@ -137,3 +137,18 @@ body {
   .portfolio-dock-panel { gap: 3px !important; padding-left: 6px !important; padding-right: 6px !important; }
   .portfolio-dock-panel > div[role="button"] { flex-basis: 32px; width: 32px !important; height: 32px !important; }
 }
+
+/* Page background tint.
+   Replaces the old fixed striped layer (blur 4px) + the page-wide backdrop-blur-xl.
+   A 1px-in-6px stripe pattern blurred with a 4px Gaussian averages out to a flat ~3.3% tint,
+   so the look is the same, but the browser no longer blurs the whole viewport on every scroll frame. */
+.app-bg-tint {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: rgb(0 0 0 / 0.0333);
+}
+.dark .app-bg-tint {
+  background: rgb(255 255 255 / 0.0333);
+}

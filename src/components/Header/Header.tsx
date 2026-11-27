@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Variants, MotionProps } from "framer-motion";
 import { Menu, X, Sun, Moon } from "lucide-react";
@@ -20,7 +20,7 @@ export default function Header() {
     return localStorage.getItem("theme") || "dark";
   });
   const [showHeader, setShowHeader] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
+  const lastScrollY = useRef(0);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const lenis = useLenis();
 
@@ -38,17 +38,15 @@ export default function Header() {
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-      if (currentScrollY > lastScrollY && currentScrollY > 80) {
-        setShowHeader(false); // Scrolling down
-      } else {
-        setShowHeader(true); // Scrolling up
-      }
-      setLastScrollY(currentScrollY);
+      // Same rule as before, but the last position lives in a ref: state is only touched
+      // when the header actually needs to show/hide, not on every scroll event.
+      setShowHeader(!(currentScrollY > lastScrollY.current && currentScrollY > 80));
+      lastScrollY.current = currentScrollY;
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY]);
+  }, []);
 
   const handleScrollTo = (id: string) => {
     if (lenis) {

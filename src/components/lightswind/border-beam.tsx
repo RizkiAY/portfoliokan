@@ -1,7 +1,6 @@
 "use client";
 
 import { cn } from "../lib/utils";
-import { motion, type MotionStyle, type Transition } from "framer-motion";
 
 interface BorderBeamProps {
   /**
@@ -24,10 +23,6 @@ interface BorderBeamProps {
    * The color of the border beam to.
    */
   colorTo?: string;
-  /**
-   * The motion transition of the border beam.
-   */
-  transition?: Transition;
   /**
    * The class name of the border beam.
    */
@@ -57,7 +52,6 @@ export const BorderBeam = ({
   duration = 6,
   colorFrom = "#d48affff",
   colorTo = "#ff40d9ff",
-  transition,
   style,
   reverse = false,
   initialOffset = 0,
@@ -72,7 +66,9 @@ export const BorderBeam = ({
         } as React.CSSProperties
       }
     >
-      <motion.div
+      {/* Pure-CSS animation (see @keyframes border-beam-travel in lightswind.css):
+          same path, duration and easing as before, but no JS runs on every frame. */}
+      <div
         className={cn(
           "absolute aspect-square",
           "bg-gradient-to-l from-[var(--color-from)] via-[var(--color-to)] to-transparent",
@@ -84,22 +80,13 @@ export const BorderBeam = ({
             offsetPath: `rect(0 auto auto 0 round ${size}px)`,
             "--color-from": colorFrom,
             "--color-to": colorTo,
+            "--beam-from": reverse ? `${100 - initialOffset}%` : `${initialOffset}%`,
+            "--beam-to": reverse ? `${-initialOffset}%` : `${100 + initialOffset}%`,
+            animation: `border-beam-travel ${duration}s linear infinite`,
+            animationDelay: `${-delay}s`,
             ...style,
-          } as MotionStyle
+          } as React.CSSProperties
         }
-        initial={{ offsetDistance: `${initialOffset}%` }}
-        animate={{
-          offsetDistance: reverse
-            ? [`${100 - initialOffset}%`, `${-initialOffset}%`]
-            : [`${initialOffset}%`, `${100 + initialOffset}%`],
-        }}
-        transition={{
-          repeat: Infinity,
-          ease: "linear",
-          duration,
-          delay: -delay,
-          ...transition,
-        }}
       />
     </div>
   );

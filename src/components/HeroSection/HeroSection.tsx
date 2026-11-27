@@ -1,14 +1,17 @@
 import { useRef, useState } from "react";
 import type { PointerEvent } from "react";
-import { motion } from "framer-motion";
+import { motion, useSpring } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Sparkles } from "lucide-react";
 import "./HeroSection.css";
 
-type Tilt = { x: number; y: number };
+// Same spring the tilt used before, but driven by motion values so pointer moves
+// update the card directly instead of re-rendering the whole hero section.
+const tiltSpring = { stiffness: 180, damping: 20, mass: 0.6 };
 
 export const HeroSection = () => {
   const cardRef = useRef<HTMLDivElement>(null);
-  const [tilt, setTilt] = useState<Tilt>({ x: 0, y: 0 });
+  const rotateX = useSpring(0, tiltSpring);
+  const rotateY = useSpring(0, tiltSpring);
   const [flipped, setFlipped] = useState(false);
 
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
@@ -17,10 +20,11 @@ export const HeroSection = () => {
     if (!bounds) return;
     const px = (event.clientX - bounds.left) / bounds.width;
     const py = (event.clientY - bounds.top) / bounds.height;
-    setTilt({ x: (0.5 - py) * 17, y: (px - 0.5) * 20 });
+    rotateX.set((0.5 - py) * 17);
+    rotateY.set((px - 0.5) * 20);
   };
 
-  const resetTilt = () => setTilt({ x: 0, y: 0 });
+  const resetTilt = () => { rotateX.set(0); rotateY.set(0); };
 
   return (
     <section id="hero" className="ray-hero">
@@ -96,9 +100,7 @@ export const HeroSection = () => {
           >
             <motion.div
               className="ray-tilt-wrapper"
-              animate={{ rotateX: tilt.x, rotateY: tilt.y, rotateZ: 0 }}
-              transition={{ type: "spring", stiffness: 180, damping: 20, mass: 0.6 }}
-              style={{ transformStyle: "preserve-3d" }}
+              style={{ rotateX, rotateY, rotateZ: 0, transformStyle: "preserve-3d" }}
             >
             <div className="ray-business-card">
               <div className="ray-card-face ray-card-front">

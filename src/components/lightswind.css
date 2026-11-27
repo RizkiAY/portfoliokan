@@ -879,3 +879,9 @@ body {
   transition-timing-function: ease-out;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
+
+/* BorderBeam: moves the beam along its offset-path (replaces the framer-motion JS loop) */
+@keyframes border-beam-travel {
+  from { offset-distance: var(--beam-from, 0%); }
+  to { offset-distance: var(--beam-to, 100%); }
+}

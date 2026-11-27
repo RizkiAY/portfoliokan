@@ -76,8 +76,9 @@
 .ray-card-bottom h2 { margin: 0; font-size: 17px; letter-spacing: -.035em; }
 .ray-card-bottom p { margin: 6px 0 0; color: #d98bb0; font-size: 8px; letter-spacing: .2em; font-weight: 700; }
 .ray-card-mark { color: var(--ray-accent); font-size: 28px; }
-.ray-card-shine { position: absolute; width: 70%; height: 160%; top: -35%; left: -90%; transform: rotate(28deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.09), transparent); animation: ray-shine 4s ease-in-out infinite; }
-@keyframes ray-shine { 0%, 35% { left: -90%; } 65%, 100% { left: 140%; } }
+.ray-card-shine { position: absolute; width: 70%; height: 160%; top: -35%; left: -90%; transform: translateX(0) rotate(28deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.09), transparent); animation: ray-shine 4s ease-in-out infinite; }
+/* was animating `left` from -90% to 140% of the card; 230% of the card = 328.5714% of the 70%-wide shine */
+@keyframes ray-shine { 0%, 35% { transform: translateX(0) rotate(28deg); } 65%, 100% { transform: translateX(328.5714%) rotate(28deg); } }
 .ray-back-content { position: absolute; top: 28%; left: 25px; right: 25px; }
 .ray-back-content p { font-size: 21px; line-height: 1.3; font-weight: 750; letter-spacing: -.04em; }
 .ray-back-content a { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 13px; color: #6c5667; font-size: 10px; text-decoration: none; }
