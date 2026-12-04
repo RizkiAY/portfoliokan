@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import type { PointerEvent } from "react";
 import { motion, useSpring } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Download, Github, Linkedin, Mail, Sparkles } from "lucide-react";
 import "./HeroSection.css";
 
 // Same spring the tilt used before, but driven by motion values so pointer moves
@@ -54,6 +54,7 @@ export const HeroSection = () => {
             <a href="https://github.com/RizkiAY" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={18} /></a>
             <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={18} /></a>
             <a href="mailto:rizkiadhatillayusa@gmail.com" aria-label="Email"><Mail size={18} /></a>
+            <a href="/CV_Rizki%20Adhatilla%20Yusa.pdf" download="CV_Rizki Adhatilla Yusa.pdf" aria-label="Download CV" title="Download CV"><Download size={18} /></a>
             <span className="ray-social-caption">Padang, Indonesia · Open to work</span>
           </div>
         </motion.div>
